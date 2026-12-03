@@ -3,9 +3,8 @@ name: URL Shortener Workflow
 
 on:
   push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   test:
@@ -21,7 +20,8 @@ jobs:
           python-version: '3.13'
 
       - name: Install Flask
-        run: pip install flask
+        run: python -m pip install flask
 
-      - name: Check Python Syntax
+      - name: Check Python
         run: python -m py_compile app.py
+
