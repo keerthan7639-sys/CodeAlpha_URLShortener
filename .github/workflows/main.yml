@@ -1,3 +1,4 @@
+
 name: URL Shortener Workflow
 
 on:
@@ -7,20 +8,20 @@ on:
     branches: [main]
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: '3.13'
 
-      - name: Install Requirements
-        run: pip install -r requirements.txt
+      - name: Install Flask
+        run: pip install flask
 
-      - name: Check Python Syntax
+      - name: Check Python
         run: python -m py_compile app.py
